@@ -13,7 +13,6 @@ export const grupos = [
 
 export const cases = [
   ['extrusaobrasil', 'b', 'industria', 'Extrusoras para plástico', 'Diadema/SP'],
-  ['instor', 'b', 'industria', 'Robótica móvel', 'Viamão/RS'],
   ['mazzer', 'a', 'industria', 'Equipamentos para papel e açúcar', 'Sertãozinho/SP'],
   ['globalmicrofusao', 'b', 'industria', 'Microfusão de aço', 'Veranópolis/RS'],
   ['thermotech', 'b', 'industria', 'Tratamento térmico', 'Limeira/SP'],
@@ -62,7 +61,6 @@ export const cases = [
   ['belominas', 'a', 'agro', 'Laticínios', 'São Sebastião da Bela Vista/MG'],
   ['frigoestrela', 'a', 'agro', 'Frigorífico e embutidos', "Estrela d'Oeste/SP"],
   ['distriboi', 'a', 'agro', 'Frigorífico de bovinos', 'Ji-Paraná/RO'],
-  ['dht', 'b', 'saude', 'Indústria médica', 'Porto Alegre/RS'],
   ['grupokss', 'b', 'saude', 'Equipamentos para centro cirúrgico', 'São José dos Pinhais/PR'],
   ['medicor', 'b', 'saude', 'Descartáveis hospitalares', 'Porto Alegre/RS'],
   ['equipamentosvrc', 'b', 'saude', 'Equipamentos para prótese dentária', 'Guarulhos/SP'],

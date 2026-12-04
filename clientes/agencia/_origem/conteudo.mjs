@@ -145,7 +145,6 @@ export const principios = [
 // [pasta em clientes/, setor, ramo, etiquetas fixas (opcional), imagem (opcional)]. Páginas, idiomas e versões
 // são contados pelo gerar.mjs a partir de clientes/<pasta>/public.
 export const projetos = [
-  ['instor', 'industria', 'Robótica móvel'],
   ['globalmicrofusao', 'industria', 'Microfusão de aço'],
   ['mazzer', 'industria', 'Equipamentos para papel e açúcar'],
   ['extrusaobrasil', 'industria', 'Extrusoras para plástico'],
@@ -170,7 +169,6 @@ export const projetos = [
   ['emmig', 'construcao', 'Estruturas metálicas'],
   ['faximobiliaria', 'construcao', 'Imobiliária'],
   ['toniolo', 'construcao', 'Rejeitos, barragens e dragagem'],
-  ['dht', 'saude', 'Indústria médica', ['Catálogo', 'Duas versões'], 'v-dht-a'],
   ['grupokss', 'saude', 'Equipamentos para centro cirúrgico'],
   ['medicor', 'saude', 'Descartáveis hospitalares'],
   ['equipamentosvrc', 'saude', 'Equipamentos para prótese dentária'],
