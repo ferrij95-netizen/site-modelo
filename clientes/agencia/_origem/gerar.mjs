@@ -553,14 +553,13 @@ P.contato = `${cabeca('Agende uma conversa.', chamada.texto, [[null, 'Contato']]
 const POR_FAIXA = 10;
 const urlCase = ([c, v]) => `https://${c}.overtus.com.br/${v ? v + '/' : ''}`;
 const quantosCases = g => cases.filter(x => x[2] === g).length;
-const ingles = cases.filter(x => /EUA/.test(x[4])).length;
 P.projetos = `<section class="cabeca cases-cab">
   <div class="in">
     ${trilha([[null, 'Projetos']])}
     <span class="rotulo">Portfólio Overtus</span>
     <h1>Sites que a Overtus <em>refez</em>.</h1>
-    <p class="lead">${cases.length} sites completos, cada um com a identidade da própria empresa: logo, cores, fotos e produtos reais, várias páginas e versão para celular. Clique em qualquer um para navegar no site no ar.</p>
-    <dl class="cases-num"><div><dt>${cases.length}</dt><dd>sites no ar</dd></div><div><dt>${gruposCases.length}</dt><dd>segmentos</dd></div><div><dt>${ingles}</dt><dd>empresas nos EUA</dd></div><div><dt>100%</dt><dd>multipágina</dd></div></dl>
+    <p class="lead">A Overtus já fez mais de 1.000 sites. Aqui estão ${cases.length} deles, cada um com a identidade da própria empresa: logo, cores, fotos e produtos reais, várias páginas e versão para celular. Clique em qualquer um para navegar no site no ar.</p>
+    <dl class="cases-num"><div><dt data-conta="1000" data-sufixo="+">1.000+</dt><dd>sites feitos</dd></div><div><dt data-conta="70" data-sufixo="+">70+</dt><dd>segmentos</dd></div><div><dt>100%</dt><dd>multipágina</dd></div></dl>
   </div>
 </section>
 <section class="secao" style="padding-top:0">
