@@ -72,3 +72,23 @@
   const inline = document.querySelector('[data-agenda-inline]');
   if (inline) Cal.ns.overtus('inline', { elementOrSelector: inline, calLink: CAL, config: { layout: 'month_view', theme: 'light' } });
 })();
+
+/* Contadores da página Projetos: sobem de 0 até o número em 5 segundos quando aparecem na tela. */
+(function () {
+  const nums = document.querySelectorAll('[data-conta]');
+  if (!nums.length) return;
+  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rodar = el => {
+    const fim = +el.dataset.conta, suf = el.dataset.sufixo || '', dur = 5000, t0 = performance.now();
+    const passo = t => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(fim * e).toLocaleString('pt-BR') + (p === 1 ? suf : '');
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  if (reduz || !('IntersectionObserver' in window)) return;
+  nums.forEach(el => { el.textContent = '0'; });
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { io.unobserve(x.target); rodar(x.target); } }), { threshold: .4 });
+  nums.forEach(el => io.observe(el));
+})();
