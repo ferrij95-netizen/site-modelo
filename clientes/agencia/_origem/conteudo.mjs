@@ -6,7 +6,7 @@ export const site = {
   dominio: 'https://www.overtus.com.br',
   agenda: 'https://cal.com/overtus',
   calLink: 'overtus',
-  email: 'joaovitor@overtus.com.br',
+  email: 'contato@overtus.com.br',
   whatsapp: '+55 11 5304-7464',
   whatsappLink: 'https://wa.me/551153047464?text=' + encodeURIComponent('Olá! Vim pelo site e gostaria de mais informações.'),
   slogan: 'Estrutura comercial para quem vende de verdade.',
