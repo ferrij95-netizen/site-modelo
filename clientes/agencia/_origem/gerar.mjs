@@ -28,7 +28,18 @@ const pub = path.join(path.dirname(new URL(import.meta.url).pathname), '../publi
 const clientes = path.join(pub, '../..');
 
 // Título e descrição de cada setor vêm do próprio setor.
-for (const s of setores) paginas['setores/' + s.slug] = [`${s.nome} · Overtus`, `${s.titulo} ${s.lead}`.slice(0, 300)];
+// Título de busca de cada setor (a palavra que o comprador digita) e descrição cortada no fim de uma frase, até ~160 caracteres.
+const TITULO_SETOR = {
+  industria: 'Criação de site para indústria e metalúrgica',
+  agro: 'Criação de site para agronegócio, cooperativa e frigorífico',
+  construcao: 'Criação de site para construtora e imobiliária',
+  saude: 'Criação de site para empresas de produtos hospitalares',
+  automotivo: 'Criação de site para oficina mecânica e concessionária',
+  b2b: 'Criação de site para consultoria e escritório',
+  distribuicao: 'Criação de site para distribuidora e transportadora',
+};
+const curta = t => { if (t.length <= 160) return t; const c = t.slice(0, 160); const p = c.lastIndexOf('. '); return p > 80 ? c.slice(0, p + 1) : c.slice(0, c.lastIndexOf(' ')) + '…'; };
+for (const s of setores) paginas['setores/' + s.slug] = [`${TITULO_SETOR[s.slug] || s.nome} | Overtus`, curta(`${s.titulo} ${s.lead}`)];
 const setorDe = Object.fromEntries(setores.map(s => [s.slug, s]));
 
 // Fatos de cada projeto lidos da pasta do cliente: páginas da versão A, idiomas, versões e o endereço da prévia.
@@ -238,6 +249,24 @@ const outrosServicos = (lista, cls = '') => `<div class="outros${cls}">${lista.m
 const P = {};
 // Dados estruturados (JSON-LD) extras por página; Organization e WebSite vão em todas.
 const SCHEMA = {};
+
+// Service + BreadcrumbList nas páginas de serviço e de setor, para o Google entender o que cada página oferece.
+const migalha = (...nivel) => ({ '@type': 'BreadcrumbList', itemListElement: [['Início', '/'], ...nivel].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: site.dominio + u })) });
+const servico = (url, nome, desc, extra = {}) => ({ '@type': 'Service', '@id': url + '#servico', name: nome, description: desc, provider: { '@id': `${site.dominio}/#organizacao` }, areaServed: { '@type': 'Country', name: 'Brasil' }, ...extra });
+for (const g of grupos) {
+  const u = `/servicos/${g.slug}/`;
+  SCHEMA['servicos/' + g.slug] = [
+    servico(site.dominio + u, paginas['servicos/' + g.slug][0].replace(/ \| Overtus$/, ''), paginas['servicos/' + g.slug][1], { hasOfferCatalog: { '@type': 'OfferCatalog', name: g.nome, itemListElement: g.itens.map(([t, d]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t, description: d } })) } }),
+    migalha(['Serviços', '/servicos/'], [g.nome, u]),
+  ];
+}
+for (const s of setores) {
+  const u = `/setores/${s.slug}/`;
+  SCHEMA['setores/' + s.slug] = [
+    servico(site.dominio + u, TITULO_SETOR[s.slug] || s.nome, paginas['setores/' + s.slug][1], { serviceType: 'Criação de sites', audience: { '@type': 'BusinessAudience', name: s.nome } }),
+    migalha(['Setores', '/setores/'], [s.nome, u]),
+  ];
+}
 
 // ---------- Início ----------
 P.index = `<section class="hero">
